@@ -1,0 +1,349 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script>function neighbourhoodHighlight(params) {
+  // console.log("in nieghbourhoodhighlight");
+  allNodes = nodes.get({ returnType: "Object" });
+  // originalNodes = JSON.parse(JSON.stringify(allNodes));
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    highlightActive = true;
+    var i, j;
+    var selectedNode = params.nodes[0];
+    var degrees = 2;
+
+    // mark all nodes as hard to read.
+    for (let nodeId in allNodes) {
+      // nodeColors[nodeId] = allNodes[nodeId].color;
+      allNodes[nodeId].color = "rgba(200,200,200,0.5)";
+      if (allNodes[nodeId].hiddenLabel === undefined) {
+        allNodes[nodeId].hiddenLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+    var connectedNodes = network.getConnectedNodes(selectedNode);
+    var allConnectedNodes = [];
+
+    // get the second degree nodes
+    for (i = 1; i < degrees; i++) {
+      for (j = 0; j < connectedNodes.length; j++) {
+        allConnectedNodes = allConnectedNodes.concat(
+          network.getConnectedNodes(connectedNodes[j])
+        );
+      }
+    }
+
+    // all second degree nodes get a different color and their label back
+    for (i = 0; i < allConnectedNodes.length; i++) {
+      // allNodes[allConnectedNodes[i]].color = "pink";
+      allNodes[allConnectedNodes[i]].color = "rgba(150,150,150,0.75)";
+      if (allNodes[allConnectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[allConnectedNodes[i]].label =
+          allNodes[allConnectedNodes[i]].hiddenLabel;
+        allNodes[allConnectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // all first degree nodes get their own color and their label back
+    for (i = 0; i < connectedNodes.length; i++) {
+      // allNodes[connectedNodes[i]].color = undefined;
+      allNodes[connectedNodes[i]].color = nodeColors[connectedNodes[i]];
+      if (allNodes[connectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[connectedNodes[i]].label =
+          allNodes[connectedNodes[i]].hiddenLabel;
+        allNodes[connectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // the main node gets its own color and its label back.
+    // allNodes[selectedNode].color = undefined;
+    allNodes[selectedNode].color = nodeColors[selectedNode];
+    if (allNodes[selectedNode].hiddenLabel !== undefined) {
+      allNodes[selectedNode].label = allNodes[selectedNode].hiddenLabel;
+      allNodes[selectedNode].hiddenLabel = undefined;
+    }
+  } else if (highlightActive === true) {
+    // console.log("highlightActive was true");
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      // allNodes[nodeId].color = "purple";
+      allNodes[nodeId].color = nodeColors[nodeId];
+      // delete allNodes[nodeId].color;
+      if (allNodes[nodeId].hiddenLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].hiddenLabel;
+        allNodes[nodeId].hiddenLabel = undefined;
+      }
+    }
+    highlightActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    // console.log("Nothing was selected");
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        // allNodes[nodeId].color = {};
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function filterHighlight(params) {
+  allNodes = nodes.get({ returnType: "Object" });
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    filterActive = true;
+    let selectedNodes = params.nodes;
+
+    // hiding all nodes and saving the label
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = true;
+      if (allNodes[nodeId].savedLabel === undefined) {
+        allNodes[nodeId].savedLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+
+    for (let i=0; i < selectedNodes.length; i++) {
+      allNodes[selectedNodes[i]].hidden = false;
+      if (allNodes[selectedNodes[i]].savedLabel !== undefined) {
+        allNodes[selectedNodes[i]].label = allNodes[selectedNodes[i]].savedLabel;
+        allNodes[selectedNodes[i]].savedLabel = undefined;
+      }
+    }
+
+  } else if (filterActive === true) {
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = false;
+      if (allNodes[nodeId].savedLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].savedLabel;
+        allNodes[nodeId].savedLabel = undefined;
+      }
+    }
+    filterActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function selectNode(nodes) {
+  network.selectNodes(nodes);
+  neighbourhoodHighlight({ nodes: nodes });
+  return nodes;
+}
+
+function selectNodes(nodes) {
+  network.selectNodes(nodes);
+  filterHighlight({nodes: nodes});
+  return nodes;
+}
+
+function highlightFilter(filter) {
+  let selectedNodes = []
+  let selectedProp = filter['property']
+  if (filter['item'] === 'node') {
+    let allNodes = nodes.get({ returnType: "Object" });
+    for (let nodeId in allNodes) {
+      if (allNodes[nodeId][selectedProp] && filter['value'].includes((allNodes[nodeId][selectedProp]).toString())) {
+        selectedNodes.push(nodeId)
+      }
+    }
+  }
+  else if (filter['item'] === 'edge'){
+    let allEdges = edges.get({returnType: 'object'});
+    // check if the selected property exists for selected edge and select the nodes connected to the edge
+    for (let edge in allEdges) {
+      if (allEdges[edge][selectedProp] && filter['value'].includes((allEdges[edge][selectedProp]).toString())) {
+        selectedNodes.push(allEdges[edge]['from'])
+        selectedNodes.push(allEdges[edge]['to'])
+      }
+    }
+  }
+  selectNodes(selectedNodes)
+}</script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+            
+            
+            
+            
+            
+
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#4699ca", "description": "\"Slaves are individuals referenced in the text who are sent away by Demeter, indicating their role in Erysichthon\u0027s mythological context.\"", "entity_type": "\"PERSON\"", "id": "\"SLAVES\"", "label": "\"SLAVES\"", "shape": "dot", "size": 10, "source_id": "chunk-0f21f77044f0743885ff9662ab720148", "title": "\"Slaves are individuals referenced in the text who are sent away by Demeter, indicating their role in Erysichthon\u0027s mythological context.\""}, {"color": "#764440", "description": "\"Demeter is a goddess in mythology who punishes Erysichthon and appears to him in her divine form.\"\u003cSEP\u003e\"Demeter is the goddess of agriculture, who punished Erysichthon for cutting down a sacred oak tree dedicated to her.\"", "entity_type": "\"PERSON\"", "id": "\"DEMETER\"", "label": "\"DEMETER\"", "shape": "dot", "size": 10, "source_id": "chunk-0f21f77044f0743885ff9662ab720148\u003cSEP\u003echunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Demeter is a goddess in mythology who punishes Erysichthon and appears to him in her divine form.\"\u003cSEP\u003e\"Demeter is the goddess of agriculture, who punished Erysichthon for cutting down a sacred oak tree dedicated to her.\""}, {"color": "#13cd55", "description": "\"Dionysus is the god of wine who helped intoxicate Hephaestus to persuade him to free Hera from her chains.\"", "entity_type": "\"PERSON\"", "id": "\"DIONYSUS\"", "label": "\"DIONYSUS\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Dionysus is the god of wine who helped intoxicate Hephaestus to persuade him to free Hera from her chains.\""}, {"color": "#505a59", "description": "\"Hestia is the goddess of the home and family, known for her beauty and her choice to remain unmarried, receiving the key to Olympus from Zeus.\"", "entity_type": "\"PERSON\"", "id": "\"HESTIA\"", "label": "\"HESTIA\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Hestia is the goddess of the home and family, known for her beauty and her choice to remain unmarried, receiving the key to Olympus from Zeus.\""}, {"color": "#2d5c0f", "description": "\"Hephaestus is the son of Hera, a god known for his skills in crafts and his role in punishing Hera with unbreakable chains.\"", "entity_type": "\"PERSON\"", "id": "\"HEPHAESTUS\"", "label": "\"HEPHAESTUS\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Hephaestus is the son of Hera, a god known for his skills in crafts and his role in punishing Hera with unbreakable chains.\""}, {"color": "#805825", "description": "\"Hunger in this context refers to the insatiable desire that Erysichthon experiences as a result of his curse, symbolizing his endless suffering.\"", "entity_type": "\"CONCEPT\"", "id": "\"HUNGER\"", "label": "\"HUNGER\"", "shape": "dot", "size": 10, "source_id": "chunk-0f21f77044f0743885ff9662ab720148", "title": "\"Hunger in this context refers to the insatiable desire that Erysichthon experiences as a result of his curse, symbolizing his endless suffering.\""}, {"color": "#fd3837", "description": "\"Erysichthon is a character from mythology who is punished by Demeter for his actions, specifically cursed with insatiable hunger.\"\u003cSEP\u003e\"Erysichthon is depicted as a selfish and greedy man who disrespected Demeter by cutting down a sacred tree and was cursed with insatiable hunger.\"", "entity_type": "\"PERSON\"", "id": "\"ERYSICHTHON\"", "label": "\"ERYSICHTHON\"", "shape": "dot", "size": 10, "source_id": "chunk-0f21f77044f0743885ff9662ab720148\u003cSEP\u003echunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Erysichthon is a character from mythology who is punished by Demeter for his actions, specifically cursed with insatiable hunger.\"\u003cSEP\u003e\"Erysichthon is depicted as a selfish and greedy man who disrespected Demeter by cutting down a sacred tree and was cursed with insatiable hunger.\""}, {"color": "#345e44", "description": "\"Paris is a mortal who was chosen to decide who among the goddesses deserved the golden apple, ultimately leading to the Trojan War.\"", "entity_type": "\"PERSON\"", "id": "\"PARIS\"", "label": "\"PARIS\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Paris is a mortal who was chosen to decide who among the goddesses deserved the golden apple, ultimately leading to the Trojan War.\""}, {"color": "#a1da58", "description": "\"Troy is the ancient city that became the focal point of the war following the abduction of Helen by Paris.\"", "entity_type": "\"GEO\"", "id": "\"TROY\"", "label": "\"TROY\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Troy is the ancient city that became the focal point of the war following the abduction of Helen by Paris.\""}, {"color": "#2e53c3", "description": "\"Athena is a goddess known for wisdom and warfare, who approached Paris with a promise of turning him into a courageous and successful soldier.\"\u003cSEP\u003e\"Athena is the daughter of Zeus, known for her wisdom and strength, who becomes a protector of a city named after her.\"", "entity_type": "\"PERSON\"", "id": "\"ATHENA\"", "label": "\"ATHENA\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3\u003cSEP\u003echunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Athena is a goddess known for wisdom and warfare, who approached Paris with a promise of turning him into a courageous and successful soldier.\"\u003cSEP\u003e\"Athena is the daughter of Zeus, known for her wisdom and strength, who becomes a protector of a city named after her.\""}, {"color": "#c00f3a", "description": "\"Helen, known as the most beautiful woman in the world, was married to the king of Sparta but ran away with Paris, causing the Trojan War.\"", "entity_type": "\"PERSON\"", "id": "\"HELEN\"", "label": "\"HELEN\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Helen, known as the most beautiful woman in the world, was married to the king of Sparta but ran away with Paris, causing the Trojan War.\""}, {"color": "#2888ee", "description": "\"Alpheus is the river god who fell in love with Artemis and chased her through the forest, but ultimately gave up after being tricked.\"", "entity_type": "\"PERSON\"", "id": "\"ALPHEUS\"", "label": "\"ALPHEUS\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Alpheus is the river god who fell in love with Artemis and chased her through the forest, but ultimately gave up after being tricked.\""}, {"color": "#4835e6", "description": "\"Artemis is Apollo\u0027s twin sister and the goddess of hunting, known for her skills and for evading the advances of the river god, Alpheus.\"", "entity_type": "\"PERSON\"", "id": "\"ARTEMIS\"", "label": "\"ARTEMIS\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Artemis is Apollo\u0027s twin sister and the goddess of hunting, known for her skills and for evading the advances of the river god, Alpheus.\""}, {"color": "#c396ff", "description": "\"Athens is a city named after Athena, chosen as a protector, known for its prosperity and historical significance.\"", "entity_type": "\"GEO\"", "id": "\"ATHENS\"", "label": "\"ATHENS\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Athens is a city named after Athena, chosen as a protector, known for its prosperity and historical significance.\""}, {"color": "#b22a83", "description": "\"Poseidon is the god of the seas and a rival of Athena, who tries to win the favor of the citizens through gifts.\"", "entity_type": "\"PERSON\"", "id": "\"POSEIDON\"", "label": "\"POSEIDON\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Poseidon is the god of the seas and a rival of Athena, who tries to win the favor of the citizens through gifts.\""}, {"color": "#2fbe04", "description": "\"Orpheus was a talented musician who ventured into the Underworld to retrieve his deceased wife, Eurydice, enchanting Hades with his singing.\"", "entity_type": "\"PERSON\"", "id": "\"ORPHEUS\"", "label": "\"ORPHEUS\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Orpheus was a talented musician who ventured into the Underworld to retrieve his deceased wife, Eurydice, enchanting Hades with his singing.\""}, {"color": "#673163", "description": "\"Eurydice is Orpheus\u0027 wife, whose death leads Orpheus to venture into the Underworld to bring her back.\"", "entity_type": "\"PERSON\"", "id": "\"EURYDICE\"", "label": "\"EURYDICE\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Eurydice is Orpheus\u0027 wife, whose death leads Orpheus to venture into the Underworld to bring her back.\""}, {"color": "#cbafe6", "description": "\"Hades is the god who rules the Underworld, responsible for the souls of the dead and involved in the tale of Orpheus and Eurydice.\"", "entity_type": "\"PERSON\"", "id": "\"HADES\"", "label": "\"HADES\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Hades is the god who rules the Underworld, responsible for the souls of the dead and involved in the tale of Orpheus and Eurydice.\""}, {"color": "#93edf5", "description": "\"Orpheus\u0027 wife is referenced as a character who dies and is retrieved from the Underworld due to Orpheus\u0027 love and efforts.\"", "entity_type": "\"PERSON\"", "id": "\"ORPHEUS\u0027 WIFE\"", "label": "\"ORPHEUS\u0027 WIFE\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Orpheus\u0027 wife is referenced as a character who dies and is retrieved from the Underworld due to Orpheus\u0027 love and efforts.\""}, {"color": "#dd10e2", "description": "\"Zeus is the god of the sky and ruler of the gods in Greek mythology, known for his power and authority.\"\u003cSEP\u003e\"Zeus is the king of the gods in Greek mythology, who intervened in the matters of the other gods, such as deciding Hestia\u0027s marital prospects.\"", "entity_type": "\"PERSON\"", "id": "\"ZEUS\"", "label": "\"ZEUS\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3\u003cSEP\u003echunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Zeus is the god of the sky and ruler of the gods in Greek mythology, known for his power and authority.\"\u003cSEP\u003e\"Zeus is the king of the gods in Greek mythology, who intervened in the matters of the other gods, such as deciding Hestia\u0027s marital prospects.\""}, {"color": "#f41404", "description": "\"Baucis is a poor elderly woman who, along with her husband, offers shelter to Zeus and Hermes, showcasing kindness and hospitality.\"", "entity_type": "\"PERSON\"", "id": "\"BAUCIS\"", "label": "\"BAUCIS\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Baucis is a poor elderly woman who, along with her husband, offers shelter to Zeus and Hermes, showcasing kindness and hospitality.\""}, {"color": "#66cb5b", "description": "\"Philemon is the husband of Baucis and demonstrates devotion and hospitality towards the disguised gods Zeus and Hermes.\"", "entity_type": "\"PERSON\"", "id": "\"PHILEMON\"", "label": "\"PHILEMON\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Philemon is the husband of Baucis and demonstrates devotion and hospitality towards the disguised gods Zeus and Hermes.\""}, {"color": "#6e5d44", "description": "\"Hermes is the son of Zeus, known for his mischievous nature and role as a messenger between the gods and mortals.\"", "entity_type": "\"PERSON\"", "id": "\"HERMES\"", "label": "\"HERMES\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Hermes is the son of Zeus, known for his mischievous nature and role as a messenger between the gods and mortals.\""}, {"color": "#007e25", "description": "\"Hera is a goddess and queen of the gods, who participated in the contest over the golden apple, presenting herself as one of the fairest goddesses.\"", "entity_type": "\"PERSON\"", "id": "\"HERA\"", "label": "\"HERA\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Hera is a goddess and queen of the gods, who participated in the contest over the golden apple, presenting herself as one of the fairest goddesses.\""}, {"color": "#63d7f6", "description": "\"Aphrodite is the goddess of love, known for her beauty and for unintentionally starting a war due to a golden apple that sparked a contest among the goddesses.\"\u003cSEP\u003e\"Aphrodite is the goddess of love, whose beauty and actions inadvertently start a war among the goddesses.\"", "entity_type": "\"PERSON\"", "id": "\"APHRODITE\"", "label": "\"APHRODITE\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3\u003cSEP\u003echunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Aphrodite is the goddess of love, known for her beauty and for unintentionally starting a war due to a golden apple that sparked a contest among the goddesses.\"\u003cSEP\u003e\"Aphrodite is the goddess of love, whose beauty and actions inadvertently start a war among the goddesses.\""}, {"color": "#efddf9", "description": "\"Thessaly is a region in Greece where the sacred oak tree dedicated to Demeter was located and where Erysichthon\u0027s actions took place.\"", "entity_type": "\"GEO\"", "id": "\"THESSALY\"", "label": "\"THESSALY\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Thessaly is a region in Greece where the sacred oak tree dedicated to Demeter was located and where Erysichthon\u0027s actions took place.\""}, {"color": "#811366", "description": "\"The Golden Apple is created by the goddess Eris and leads to a conflict among the goddesses, sparking a series of events in mythology.\"", "entity_type": "\"EVENT\"", "id": "\"GOLDEN APPLE\"", "label": "\"GOLDEN APPLE\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"The Golden Apple is created by the goddess Eris and leads to a conflict among the goddesses, sparking a series of events in mythology.\""}, {"color": "#fcd533", "description": "\"Erysichthon\u0027s Actions represent the behaviors and choices that lead to his punishment by Demeter in mythology.\"", "entity_type": "\"EVENT\"", "id": "\"ERYSICHTHON\u0027S ACTIONS\"", "label": "\"ERYSICHTHON\u0027S ACTIONS\"", "shape": "dot", "size": 10, "source_id": "chunk-0f21f77044f0743885ff9662ab720148", "title": "\"Erysichthon\u0027s Actions represent the behaviors and choices that lead to his punishment by Demeter in mythology.\""}, {"color": "#4b4fcc", "description": "\"Ares is the god of war, characterized by his lack of loyalty in battle and involvement in the Trojan War.\"", "entity_type": "\"PERSON\"", "id": "\"ARES\"", "label": "\"ARES\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Ares is the god of war, characterized by his lack of loyalty in battle and involvement in the Trojan War.\""}, {"color": "#9a9513", "description": "\"The Trojan War is a significant conflict in Greek mythology, in which Ares participates but fails to remain loyal.\"", "entity_type": "\"EVENT\"", "id": "\"TROJAN WAR\"", "label": "\"TROJAN WAR\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"The Trojan War is a significant conflict in Greek mythology, in which Ares participates but fails to remain loyal.\""}, {"color": "#9e71ee", "description": "\"The Curse refers to the punishment inflicted on Erysichthon by Demeter, which ensures that his hunger will never be satisfied.\"", "entity_type": "\"CONCEPT\"", "id": "\"THE CURSE\"", "label": "\"THE CURSE\"", "shape": "dot", "size": 10, "source_id": "chunk-0f21f77044f0743885ff9662ab720148", "title": "\"The Curse refers to the punishment inflicted on Erysichthon by Demeter, which ensures that his hunger will never be satisfied.\""}, {"color": "#1e5b62", "description": "\"Eris is the goddess of discord who creates the Golden Apple that incites rivalry among the goddesses, showcasing her role in initiating conflict.\"\u003cSEP\u003e\"Eris is the goddess of discord, who created a golden apple inscribed with \u0027For the fairest\u0027 to incite rivalry among the other goddesses.\"", "entity_type": "\"PERSON\"", "id": "\"ERIS\"", "label": "\"ERIS\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3\u003cSEP\u003echunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Eris is the goddess of discord who creates the Golden Apple that incites rivalry among the goddesses, showcasing her role in initiating conflict.\"\u003cSEP\u003e\"Eris is the goddess of discord, who created a golden apple inscribed with \u0027For the fairest\u0027 to incite rivalry among the other goddesses.\""}, {"color": "#0ed5ef", "description": "\"The Trojan War was a significant conflict lasting ten years, initiated when Paris took Helen from Sparta.\"", "entity_type": "\"EVENT\"", "id": "\"THE TROJAN WAR\"", "label": "\"THE TROJAN WAR\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"The Trojan War was a significant conflict lasting ten years, initiated when Paris took Helen from Sparta.\""}, {"color": "#2afd3b", "description": "\"Mount Olympus is regarded as the home of the Greek gods and the center of divine activity and meetings among the deities.\"\u003cSEP\u003e\"Mount Olympus is the home of the gods in Greek mythology, where many of these divine interactions took place.\"", "entity_type": "\"GEO\"", "id": "\"MOUNT OLYMPUS\"", "label": "\"MOUNT OLYMPUS\"", "shape": "dot", "size": 10, "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Mount Olympus is regarded as the home of the Greek gods and the center of divine activity and meetings among the deities.\"\u003cSEP\u003e\"Mount Olympus is the home of the gods in Greek mythology, where many of these divine interactions took place.\""}, {"color": "#45cc10", "description": "\"Diomedes is a Greek mortal who challenges Ares during the Trojan War, wounding him and illustrating the conflict between mortals and gods.\"", "entity_type": "\"PERSON\"", "id": "\"DIOMEDES\"", "label": "\"DIOMEDES\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Diomedes is a Greek mortal who challenges Ares during the Trojan War, wounding him and illustrating the conflict between mortals and gods.\""}, {"color": "#c2a8b8", "description": "\"The Oak and Linden Trees represent the transformation of Baucis and Philemon after their death, symbolizing their eternal bond.\"", "entity_type": "\"GEO\"", "id": "\"OAK AND LINDEN TREES\"", "label": "\"OAK AND LINDEN TREES\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"The Oak and Linden Trees represent the transformation of Baucis and Philemon after their death, symbolizing their eternal bond.\""}, {"color": "#63075e", "description": "\"The Temple is the divine structure created for Baucis and Philemon, indicating their transformation and dedication to the gods.\"", "entity_type": "\"LOCATION\"", "id": "\"TEMPLE\"", "label": "\"TEMPLE\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"The Temple is the divine structure created for Baucis and Philemon, indicating their transformation and dedication to the gods.\""}, {"color": "#bbf433", "description": "\"The Olive Tree is a gift from Athena to the citizens, symbolizing peace, prosperity, and utility.\"", "entity_type": "\"GEO\"", "id": "\"OLIVE TREE\"", "label": "\"OLIVE TREE\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"The Olive Tree is a gift from Athena to the citizens, symbolizing peace, prosperity, and utility.\""}, {"color": "#71eab2", "description": "\"The Cave is the birthplace of Hermes, representing a setting of his early development in the mythology.\"", "entity_type": "\"GEO\"", "id": "\"CAVE\"", "label": "\"CAVE\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"The Cave is the birthplace of Hermes, representing a setting of his early development in the mythology.\""}, {"color": "#50e287", "description": "\"The Lyre is the first musical instrument created by Hermes, symbolizing creativity and the arts in Greek mythology.\"", "entity_type": "\"TECHNOLOGY\"", "id": "\"LYRE\"", "label": "\"LYRE\"", "shape": "dot", "size": 10, "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"The Lyre is the first musical instrument created by Hermes, symbolizing creativity and the arts in Greek mythology.\""}]);
+                  edges = new vis.DataSet([{"description": "\"Demeter sends away the slaves, indicating her authority over the situation and the power dynamics at play.\"", "from": "\"SLAVES\"", "keywords": "\"divine authority, control\"", "source_id": "chunk-0f21f77044f0743885ff9662ab720148", "title": "\"Demeter sends away the slaves, indicating her authority over the situation and the power dynamics at play.\"", "to": "\"DEMETER\"", "width": 8.0}, {"description": "\"Hestia generously gave up her throne for Dionysus, showing her character traits of selflessness and dedication to home.\"", "from": "\"DIONYSUS\"", "keywords": "\"selflessness, home\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Hestia generously gave up her throne for Dionysus, showing her character traits of selflessness and dedication to home.\"", "to": "\"HESTIA\"", "width": 7.0}, {"description": "\"Dionysus played a significant role in persuading Hephaestus to free Hera, showcasing collaboration among the gods.\"", "from": "\"DIONYSUS\"", "keywords": "\"collaboration, divine intervention\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Dionysus played a significant role in persuading Hephaestus to free Hera, showcasing collaboration among the gods.\"", "to": "\"HEPHAESTUS\"", "width": 8.0}, {"description": "\"Erysichthon\u0027s insatiable hunger is a direct manifestation of the curse that Demeter places upon him, representing his eternal suffering.\"", "from": "\"HUNGER\"", "keywords": "\"suffering, eternal consequence\"", "source_id": "chunk-0f21f77044f0743885ff9662ab720148", "title": "\"Erysichthon\u0027s insatiable hunger is a direct manifestation of the curse that Demeter places upon him, representing his eternal suffering.\"", "to": "\"ERYSICHTHON\"", "width": 8.0}, {"description": "\"The elopement of Paris and Helen ultimately led to the conflict surrounding the city of Troy.\"", "from": "\"PARIS\"", "keywords": "\"conflict, war\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"The elopement of Paris and Helen ultimately led to the conflict surrounding the city of Troy.\"", "to": "\"TROY\"", "width": 9.0}, {"description": "\"Athena was one of the goddesses who competed for the apple, promising Paris great military success.\"", "from": "\"PARIS\"", "keywords": "\"competition, promises\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Athena was one of the goddesses who competed for the apple, promising Paris great military success.\"", "to": "\"ATHENA\"", "width": 7.0}, {"description": "\"Paris\u0027s choice of Helen, the most beautiful woman, led to their elopement and the subsequent Trojan War.\"", "from": "\"PARIS\"", "keywords": "\"abduction, conflict initiation\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Paris\u0027s choice of Helen, the most beautiful woman, led to their elopement and the subsequent Trojan War.\"", "to": "\"HELEN\"", "width": 9.0}, {"description": "\"Alpheus pursued Artemis due to his affection for her, demonstrating the challenges faced by the goddess in evading unwanted advances.\"", "from": "\"ALPHEUS\"", "keywords": "\"unwanted pursuit, affection\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Alpheus pursued Artemis due to his affection for her, demonstrating the challenges faced by the goddess in evading unwanted advances.\"", "to": "\"ARTEMIS\"", "width": 7.0}, {"description": "\"Athens is named after Athena, linking her directly to the city\u0027s identity and divine protection.\"", "from": "\"ATHENA\"", "keywords": "\"city patronage, cultural significance\"", "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Athens is named after Athena, linking her directly to the city\u0027s identity and divine protection.\"", "to": "\"ATHENS\"", "width": 8.0}, {"description": "\"Athena and Poseidon are rivals competing for the patronage of a city, leading to a significant mythological conflict.\"", "from": "\"ATHENA\"", "keywords": "\"rivalry, city patronage\"", "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Athena and Poseidon are rivals competing for the patronage of a city, leading to a significant mythological conflict.\"", "to": "\"POSEIDON\"", "width": 7.0}, {"description": "\"Eurydice\u0027s connection to Orpheus is central to the story, as her death and Orpheus\u0027 quest to save her drive the narrative.\"", "from": "\"ORPHEUS\"", "keywords": "\"love, quest\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Eurydice\u0027s connection to Orpheus is central to the story, as her death and Orpheus\u0027 quest to save her drive the narrative.\"", "to": "\"EURYDICE\"", "width": 10.0}, {"description": "\"Orpheus\u0027s journey to the Underworld to retrieve his wife directly involves Hades, the ruler of the Underworld.\"", "from": "\"ORPHEUS\"", "keywords": "\"underworld, love quest\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Orpheus\u0027s journey to the Underworld to retrieve his wife directly involves Hades, the ruler of the Underworld.\"", "to": "\"HADES\"", "width": 10.0}, {"description": "\"Orpheus\u0027 determination to retrieve his wife from the Underworld highlights the theme of love and sacrifice.\"", "from": "\"ORPHEUS\"", "keywords": "\"love, sacrifice\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Orpheus\u0027 determination to retrieve his wife from the Underworld highlights the theme of love and sacrifice.\"", "to": "\"ORPHEUS\u0027 WIFE\"", "width": 9.0}, {"description": "\"Zeus rewards Baucis and Philemon for their hospitality, showing a direct relationship based on kindness and divine retribution.\"", "from": "\"ZEUS\"", "keywords": "\"hospitality, divine favor\"", "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Zeus rewards Baucis and Philemon for their hospitality, showing a direct relationship based on kindness and divine retribution.\"", "to": "\"BAUCIS\"", "width": 9.0}, {"description": "\"Zeus\u0027s decision to reward Philemon and Baucis illustrates the importance of hospitality in his mythology.\"", "from": "\"ZEUS\"", "keywords": "\"hospitality, divine favor\"", "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Zeus\u0027s decision to reward Philemon and Baucis illustrates the importance of hospitality in his mythology.\"", "to": "\"PHILEMON\"", "width": 9.0}, {"description": "\"Zeus played a key role in deciding Hestia\u0027s fate and gave her responsibilities in Olympus, reflecting his authority among the gods.\"", "from": "\"ZEUS\"", "keywords": "\"divine authority, responsibilities\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Zeus played a key role in deciding Hestia\u0027s fate and gave her responsibilities in Olympus, reflecting his authority among the gods.\"", "to": "\"HESTIA\"", "width": 8.0}, {"description": "\"Zeus is the father of Hermes, guiding and influencing him as a deity, showcasing a parental relationship.\"", "from": "\"ZEUS\"", "keywords": "\"father-son relationship\"", "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Zeus is the father of Hermes, guiding and influencing him as a deity, showcasing a parental relationship.\"", "to": "\"HERMES\"", "width": 8.0}, {"description": "\"Hera and Aphrodite were both competitors in the contest for the golden apple, representing a rivalry among the goddesses.\"", "from": "\"HERA\"", "keywords": "\"rivalry, competition\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Hera and Aphrodite were both competitors in the contest for the golden apple, representing a rivalry among the goddesses.\"", "to": "\"APHRODITE\"", "width": 7.0}, {"description": "\"Hephaestus imprisoned Hera as revenge, showing a familial conflict among the gods.\"", "from": "\"HERA\"", "keywords": "\"family conflict, revenge\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Hephaestus imprisoned Hera as revenge, showing a familial conflict among the gods.\"", "to": "\"HEPHAESTUS\"", "width": 8.0}, {"description": "\"Demeter\u0027s sacred oak tree in Thessaly serves as a focal point for her worship and the punishment of Erysichthon.\"", "from": "\"THESSALY\"", "keywords": "\"sacred site, worship\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Demeter\u0027s sacred oak tree in Thessaly serves as a focal point for her worship and the punishment of Erysichthon.\"", "to": "\"DEMETER\"", "width": 8.0}, {"description": "\"Aphrodite\u0027s actions surrounding the Golden Apple lead to significant conflict among goddesses, showcasing her influence.\"", "from": "\"GOLDEN APPLE\"", "keywords": "\"cause of conflict, divine influence\"", "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Aphrodite\u0027s actions surrounding the Golden Apple lead to significant conflict among goddesses, showcasing her influence.\"", "to": "\"APHRODITE\"", "width": 8.0}, {"description": "\"Erysichthon\u0027s Actions lead to his punishment, highlighting a cause-and-effect relationship within the myth.\"", "from": "\"ERYSICHTHON\u0027S ACTIONS\"", "keywords": "\"cause and effect, consequence\"", "source_id": "chunk-0f21f77044f0743885ff9662ab720148", "title": "\"Erysichthon\u0027s Actions lead to his punishment, highlighting a cause-and-effect relationship within the myth.\"", "to": "\"ERYSICHTHON\"", "width": 9.0}, {"description": "\"Ares participates in the Trojan War but is portrayed as disloyal, indicative of his complex character in mythology.\"", "from": "\"ARES\"", "keywords": "\"loyalty conflict, divine participation\"", "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Ares participates in the Trojan War but is portrayed as disloyal, indicative of his complex character in mythology.\"", "to": "\"TROJAN WAR\"", "width": 7.0}, {"description": "\"Erysichthon embodies the results of the curse placed upon him by Demeter, signifying the consequences of his actions.\"", "from": "\"THE CURSE\"", "keywords": "\"consequence, suffering\"", "source_id": "chunk-0f21f77044f0743885ff9662ab720148", "title": "\"Erysichthon embodies the results of the curse placed upon him by Demeter, signifying the consequences of his actions.\"", "to": "\"ERYSICHTHON\"", "width": 8.0}, {"description": "\"Poseidon\u0027s involvement in the Trojan War highlights his conflict with other gods and his impact on events.\"", "from": "\"POSEIDON\"", "keywords": "\"conflict, divine intervention\"", "source_id": "chunk-72100c22ea009ce52c5913e0dde029b4", "title": "\"Poseidon\u0027s involvement in the Trojan War highlights his conflict with other gods and his impact on events.\"", "to": "\"TROJAN WAR\"", "width": 6.0}, {"description": "\"Demeter directly punishes Erysichthon for his actions, showcasing her role as a divine authority.\"\u003cSEP\u003e\"Demeter punished Erysichthon for disrespecting her by cutting down her sacred tree, illustrating divine retribution.\"", "from": "\"ERYSICHTHON\"", "keywords": "\"divine punishment, agriculture\"\u003cSEP\u003e\"divine punishment, authority\"", "source_id": "chunk-0f21f77044f0743885ff9662ab720148\u003cSEP\u003echunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Demeter directly punishes Erysichthon for his actions, showcasing her role as a divine authority.\"\u003cSEP\u003e\"Demeter punished Erysichthon for disrespecting her by cutting down her sacred tree, illustrating divine retribution.\"", "to": "\"DEMETER\"", "width": 18.0}, {"description": "\"Eris instigated the contest that put Aphrodite in competition with other goddesses, ultimately affecting her actions and the events that followed.\"", "from": "\"APHRODITE\"", "keywords": "\"instigation, rivalry\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Eris instigated the contest that put Aphrodite in competition with other goddesses, ultimately affecting her actions and the events that followed.\"", "to": "\"ERIS\"", "width": 8.0}, {"description": "\"Aphrodite\u0027s role in influencing Paris\u0027s choice of Helen directly contributed to the onset of the Trojan War.\"", "from": "\"APHRODITE\"", "keywords": "\"war instigation, divinity\"", "source_id": "chunk-c47105a85a51888bf9c5ba21170034a3", "title": "\"Aphrodite\u0027s role in influencing Paris\u0027s choice of Helen directly contributed to the onset of the Trojan War.\"", "to": "\"THE TROJAN WAR\"", "width": 9.0}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

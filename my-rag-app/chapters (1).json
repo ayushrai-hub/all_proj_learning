@@ -1,0 +1,90 @@
+{
+  "total_pages": 681,
+  "chapters": [
+    {
+      "title": "Table of Contents",
+      "level": 0,
+      "page": 12
+    },
+    {
+      "title": "Intro",
+      "level": 0,
+      "page": 27
+    },
+    {
+      "title": "Chapter 1: Intro to Design Patterns",
+      "level": 0,
+      "page": 39
+    },
+    {
+      "title": "Chapter 2: the Observer Pattern",
+      "level": 0,
+      "page": 75
+    },
+    {
+      "title": "Chapter 3: the Decorator Pattern",
+      "level": 0,
+      "page": 117
+    },
+    {
+      "title": "Chapter 4: the Factory Pattern",
+      "level": 0,
+      "page": 147
+    },
+    {
+      "title": "Chapter 5: the Singleton Pattern",
+      "level": 0,
+      "page": 207
+    },
+    {
+      "title": "Chapter 6: the Command Pattern",
+      "level": 0,
+      "page": 229
+    },
+    {
+      "title": "Chapter 7: the Adapter and Facade Patterns",
+      "level": 0,
+      "page": 273
+    },
+    {
+      "title": "Chapter 8: the Template Method Pattern",
+      "level": 0,
+      "page": 313
+    },
+    {
+      "title": "Chapter 9: the Iterator and Composite Patterns",
+      "level": 0,
+      "page": 353
+    },
+    {
+      "title": "Chapter 10: the State Pattern",
+      "level": 0,
+      "page": 423
+    },
+    {
+      "title": "Chapter 11: the Proxy Pattern",
+      "level": 0,
+      "page": 467
+    },
+    {
+      "title": "Chapter 12: Compound Patterns",
+      "level": 0,
+      "page": 537
+    },
+    {
+      "title": "Chapter 13: Better Living with Patterns",
+      "level": 0,
+      "page": 615
+    },
+    {
+      "title": "Appendix: Leftover Patterns",
+      "level": 0,
+      "page": 649
+    },
+    {
+      "title": "Index",
+      "level": 0,
+      "page": 669
+    }
+  ]
+}

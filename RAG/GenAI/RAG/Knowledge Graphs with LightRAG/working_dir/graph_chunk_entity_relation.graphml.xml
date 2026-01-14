@@ -1,0 +1,377 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d6" for="edge" attr.name="source_id" attr.type="string"/>
+<key id="d5" for="edge" attr.name="keywords" attr.type="string"/>
+<key id="d4" for="edge" attr.name="description" attr.type="string"/>
+<key id="d3" for="edge" attr.name="weight" attr.type="double"/>
+<key id="d2" for="node" attr.name="source_id" attr.type="string"/>
+<key id="d1" for="node" attr.name="description" attr.type="string"/>
+<key id="d0" for="node" attr.name="entity_type" attr.type="string"/>
+<graph edgedefault="undirected"><node id="&quot;SLAVES&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Slaves are individuals referenced in the text who are sent away by Demeter, indicating their role in Erysichthon's mythological context."</data>
+  <data key="d2">chunk-0f21f77044f0743885ff9662ab720148</data>
+</node>
+<node id="&quot;MOUNT OLYMPUS&quot;">
+  <data key="d0">"GEO"</data>
+  <data key="d1">"Mount Olympus is regarded as the home of the Greek gods and the center of divine activity and meetings among the deities."&lt;SEP&gt;"Mount Olympus is the home of the gods in Greek mythology, where many of these divine interactions took place."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;DIONYSUS&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Dionysus is the god of wine who helped intoxicate Hephaestus to persuade him to free Hera from her chains."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;HUNGER&quot;">
+  <data key="d0">"CONCEPT"</data>
+  <data key="d1">"Hunger in this context refers to the insatiable desire that Erysichthon experiences as a result of his curse, symbolizing his endless suffering."</data>
+  <data key="d2">chunk-0f21f77044f0743885ff9662ab720148</data>
+</node>
+<node id="&quot;PARIS&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Paris is a mortal who was chosen to decide who among the goddesses deserved the golden apple, ultimately leading to the Trojan War."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;ALPHEUS&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Alpheus is the river god who fell in love with Artemis and chased her through the forest, but ultimately gave up after being tricked."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;ATHENA&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Athena is a goddess known for wisdom and warfare, who approached Paris with a promise of turning him into a courageous and successful soldier."&lt;SEP&gt;"Athena is the daughter of Zeus, known for her wisdom and strength, who becomes a protector of a city named after her."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3&lt;SEP&gt;chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;ORPHEUS&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Orpheus was a talented musician who ventured into the Underworld to retrieve his deceased wife, Eurydice, enchanting Hades with his singing."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;ZEUS&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Zeus is the god of the sky and ruler of the gods in Greek mythology, known for his power and authority."&lt;SEP&gt;"Zeus is the king of the gods in Greek mythology, who intervened in the matters of the other gods, such as deciding Hestia's marital prospects."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3&lt;SEP&gt;chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;HERA&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Hera is a goddess and queen of the gods, who participated in the contest over the golden apple, presenting herself as one of the fairest goddesses."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;HADES&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Hades is the god who rules the Underworld, responsible for the souls of the dead and involved in the tale of Orpheus and Eurydice."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;DIOMEDES&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Diomedes is a Greek mortal who challenges Ares during the Trojan War, wounding him and illustrating the conflict between mortals and gods."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;THESSALY&quot;">
+  <data key="d0">"GEO"</data>
+  <data key="d1">"Thessaly is a region in Greece where the sacred oak tree dedicated to Demeter was located and where Erysichthon's actions took place."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;TROY&quot;">
+  <data key="d0">"GEO"</data>
+  <data key="d1">"Troy is the ancient city that became the focal point of the war following the abduction of Helen by Paris."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;OAK AND LINDEN TREES&quot;">
+  <data key="d0">"GEO"</data>
+  <data key="d1">"The Oak and Linden Trees represent the transformation of Baucis and Philemon after their death, symbolizing their eternal bond."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;HELEN&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Helen, known as the most beautiful woman in the world, was married to the king of Sparta but ran away with Paris, causing the Trojan War."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;HEPHAESTUS&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Hephaestus is the son of Hera, a god known for his skills in crafts and his role in punishing Hera with unbreakable chains."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;GOLDEN APPLE&quot;">
+  <data key="d0">"EVENT"</data>
+  <data key="d1">"The Golden Apple is created by the goddess Eris and leads to a conflict among the goddesses, sparking a series of events in mythology."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;ATHENS&quot;">
+  <data key="d0">"GEO"</data>
+  <data key="d1">"Athens is a city named after Athena, chosen as a protector, known for its prosperity and historical significance."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;ARTEMIS&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Artemis is Apollo's twin sister and the goddess of hunting, known for her skills and for evading the advances of the river god, Alpheus."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;TEMPLE&quot;">
+  <data key="d0">"LOCATION"</data>
+  <data key="d1">"The Temple is the divine structure created for Baucis and Philemon, indicating their transformation and dedication to the gods."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;ERYSICHTHON'S ACTIONS&quot;">
+  <data key="d0">"EVENT"</data>
+  <data key="d1">"Erysichthon's Actions represent the behaviors and choices that lead to his punishment by Demeter in mythology."</data>
+  <data key="d2">chunk-0f21f77044f0743885ff9662ab720148</data>
+</node>
+<node id="&quot;ARES&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Ares is the god of war, characterized by his lack of loyalty in battle and involvement in the Trojan War."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;THE CURSE&quot;">
+  <data key="d0">"CONCEPT"</data>
+  <data key="d1">"The Curse refers to the punishment inflicted on Erysichthon by Demeter, which ensures that his hunger will never be satisfied."</data>
+  <data key="d2">chunk-0f21f77044f0743885ff9662ab720148</data>
+</node>
+<node id="&quot;POSEIDON&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Poseidon is the god of the seas and a rival of Athena, who tries to win the favor of the citizens through gifts."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;ERYSICHTHON&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Erysichthon is a character from mythology who is punished by Demeter for his actions, specifically cursed with insatiable hunger."&lt;SEP&gt;"Erysichthon is depicted as a selfish and greedy man who disrespected Demeter by cutting down a sacred tree and was cursed with insatiable hunger."</data>
+  <data key="d2">chunk-0f21f77044f0743885ff9662ab720148&lt;SEP&gt;chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;TROJAN WAR&quot;">
+  <data key="d0">"EVENT"</data>
+  <data key="d1">"The Trojan War is a significant conflict in Greek mythology, in which Ares participates but fails to remain loyal."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;PHILEMON&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Philemon is the husband of Baucis and demonstrates devotion and hospitality towards the disguised gods Zeus and Hermes."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;OLIVE TREE&quot;">
+  <data key="d0">"GEO"</data>
+  <data key="d1">"The Olive Tree is a gift from Athena to the citizens, symbolizing peace, prosperity, and utility."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;APHRODITE&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Aphrodite is the goddess of love, known for her beauty and for unintentionally starting a war due to a golden apple that sparked a contest among the goddesses."&lt;SEP&gt;"Aphrodite is the goddess of love, whose beauty and actions inadvertently start a war among the goddesses."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3&lt;SEP&gt;chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;BAUCIS&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Baucis is a poor elderly woman who, along with her husband, offers shelter to Zeus and Hermes, showcasing kindness and hospitality."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;DEMETER&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Demeter is a goddess in mythology who punishes Erysichthon and appears to him in her divine form."&lt;SEP&gt;"Demeter is the goddess of agriculture, who punished Erysichthon for cutting down a sacred oak tree dedicated to her."</data>
+  <data key="d2">chunk-0f21f77044f0743885ff9662ab720148&lt;SEP&gt;chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;ERIS&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Eris is the goddess of discord who creates the Golden Apple that incites rivalry among the goddesses, showcasing her role in initiating conflict."&lt;SEP&gt;"Eris is the goddess of discord, who created a golden apple inscribed with 'For the fairest' to incite rivalry among the other goddesses."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3&lt;SEP&gt;chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;ORPHEUS' WIFE&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Orpheus' wife is referenced as a character who dies and is retrieved from the Underworld due to Orpheus' love and efforts."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;HERMES&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Hermes is the son of Zeus, known for his mischievous nature and role as a messenger between the gods and mortals."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;CAVE&quot;">
+  <data key="d0">"GEO"</data>
+  <data key="d1">"The Cave is the birthplace of Hermes, representing a setting of his early development in the mythology."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;LYRE&quot;">
+  <data key="d0">"TECHNOLOGY"</data>
+  <data key="d1">"The Lyre is the first musical instrument created by Hermes, symbolizing creativity and the arts in Greek mythology."</data>
+  <data key="d2">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</node>
+<node id="&quot;EURYDICE&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Eurydice is Orpheus' wife, whose death leads Orpheus to venture into the Underworld to bring her back."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;HESTIA&quot;">
+  <data key="d0">"PERSON"</data>
+  <data key="d1">"Hestia is the goddess of the home and family, known for her beauty and her choice to remain unmarried, receiving the key to Olympus from Zeus."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<node id="&quot;THE TROJAN WAR&quot;">
+  <data key="d0">"EVENT"</data>
+  <data key="d1">"The Trojan War was a significant conflict lasting ten years, initiated when Paris took Helen from Sparta."</data>
+  <data key="d2">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</node>
+<edge source="&quot;SLAVES&quot;" target="&quot;DEMETER&quot;">
+  <data key="d3">8.0</data>
+  <data key="d4">"Demeter sends away the slaves, indicating her authority over the situation and the power dynamics at play."</data>
+  <data key="d5">"divine authority, control"</data>
+  <data key="d6">chunk-0f21f77044f0743885ff9662ab720148</data>
+</edge>
+<edge source="&quot;DIONYSUS&quot;" target="&quot;HESTIA&quot;">
+  <data key="d3">7.0</data>
+  <data key="d4">"Hestia generously gave up her throne for Dionysus, showing her character traits of selflessness and dedication to home."</data>
+  <data key="d5">"selflessness, home"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;DIONYSUS&quot;" target="&quot;HEPHAESTUS&quot;">
+  <data key="d3">8.0</data>
+  <data key="d4">"Dionysus played a significant role in persuading Hephaestus to free Hera, showcasing collaboration among the gods."</data>
+  <data key="d5">"collaboration, divine intervention"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;HUNGER&quot;" target="&quot;ERYSICHTHON&quot;">
+  <data key="d3">8.0</data>
+  <data key="d4">"Erysichthon's insatiable hunger is a direct manifestation of the curse that Demeter places upon him, representing his eternal suffering."</data>
+  <data key="d5">"suffering, eternal consequence"</data>
+  <data key="d6">chunk-0f21f77044f0743885ff9662ab720148</data>
+</edge>
+<edge source="&quot;PARIS&quot;" target="&quot;TROY&quot;">
+  <data key="d3">9.0</data>
+  <data key="d4">"The elopement of Paris and Helen ultimately led to the conflict surrounding the city of Troy."</data>
+  <data key="d5">"conflict, war"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;PARIS&quot;" target="&quot;ATHENA&quot;">
+  <data key="d3">7.0</data>
+  <data key="d4">"Athena was one of the goddesses who competed for the apple, promising Paris great military success."</data>
+  <data key="d5">"competition, promises"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;PARIS&quot;" target="&quot;HELEN&quot;">
+  <data key="d3">9.0</data>
+  <data key="d4">"Paris's choice of Helen, the most beautiful woman, led to their elopement and the subsequent Trojan War."</data>
+  <data key="d5">"abduction, conflict initiation"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;ALPHEUS&quot;" target="&quot;ARTEMIS&quot;">
+  <data key="d3">7.0</data>
+  <data key="d4">"Alpheus pursued Artemis due to his affection for her, demonstrating the challenges faced by the goddess in evading unwanted advances."</data>
+  <data key="d5">"unwanted pursuit, affection"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;ATHENA&quot;" target="&quot;ATHENS&quot;">
+  <data key="d3">8.0</data>
+  <data key="d4">"Athens is named after Athena, linking her directly to the city's identity and divine protection."</data>
+  <data key="d5">"city patronage, cultural significance"</data>
+  <data key="d6">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</edge>
+<edge source="&quot;ATHENA&quot;" target="&quot;POSEIDON&quot;">
+  <data key="d3">7.0</data>
+  <data key="d4">"Athena and Poseidon are rivals competing for the patronage of a city, leading to a significant mythological conflict."</data>
+  <data key="d5">"rivalry, city patronage"</data>
+  <data key="d6">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</edge>
+<edge source="&quot;ORPHEUS&quot;" target="&quot;EURYDICE&quot;">
+  <data key="d3">10.0</data>
+  <data key="d4">"Eurydice's connection to Orpheus is central to the story, as her death and Orpheus' quest to save her drive the narrative."</data>
+  <data key="d5">"love, quest"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;ORPHEUS&quot;" target="&quot;HADES&quot;">
+  <data key="d3">10.0</data>
+  <data key="d4">"Orpheus's journey to the Underworld to retrieve his wife directly involves Hades, the ruler of the Underworld."</data>
+  <data key="d5">"underworld, love quest"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;ORPHEUS&quot;" target="&quot;ORPHEUS' WIFE&quot;">
+  <data key="d3">9.0</data>
+  <data key="d4">"Orpheus' determination to retrieve his wife from the Underworld highlights the theme of love and sacrifice."</data>
+  <data key="d5">"love, sacrifice"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;ZEUS&quot;" target="&quot;BAUCIS&quot;">
+  <data key="d3">9.0</data>
+  <data key="d4">"Zeus rewards Baucis and Philemon for their hospitality, showing a direct relationship based on kindness and divine retribution."</data>
+  <data key="d5">"hospitality, divine favor"</data>
+  <data key="d6">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</edge>
+<edge source="&quot;ZEUS&quot;" target="&quot;PHILEMON&quot;">
+  <data key="d3">9.0</data>
+  <data key="d4">"Zeus's decision to reward Philemon and Baucis illustrates the importance of hospitality in his mythology."</data>
+  <data key="d5">"hospitality, divine favor"</data>
+  <data key="d6">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</edge>
+<edge source="&quot;ZEUS&quot;" target="&quot;HESTIA&quot;">
+  <data key="d3">8.0</data>
+  <data key="d4">"Zeus played a key role in deciding Hestia's fate and gave her responsibilities in Olympus, reflecting his authority among the gods."</data>
+  <data key="d5">"divine authority, responsibilities"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;ZEUS&quot;" target="&quot;HERMES&quot;">
+  <data key="d3">8.0</data>
+  <data key="d4">"Zeus is the father of Hermes, guiding and influencing him as a deity, showcasing a parental relationship."</data>
+  <data key="d5">"father-son relationship"</data>
+  <data key="d6">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</edge>
+<edge source="&quot;HERA&quot;" target="&quot;APHRODITE&quot;">
+  <data key="d3">7.0</data>
+  <data key="d4">"Hera and Aphrodite were both competitors in the contest for the golden apple, representing a rivalry among the goddesses."</data>
+  <data key="d5">"rivalry, competition"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;HERA&quot;" target="&quot;HEPHAESTUS&quot;">
+  <data key="d3">8.0</data>
+  <data key="d4">"Hephaestus imprisoned Hera as revenge, showing a familial conflict among the gods."</data>
+  <data key="d5">"family conflict, revenge"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;THESSALY&quot;" target="&quot;DEMETER&quot;">
+  <data key="d3">8.0</data>
+  <data key="d4">"Demeter's sacred oak tree in Thessaly serves as a focal point for her worship and the punishment of Erysichthon."</data>
+  <data key="d5">"sacred site, worship"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;GOLDEN APPLE&quot;" target="&quot;APHRODITE&quot;">
+  <data key="d3">8.0</data>
+  <data key="d4">"Aphrodite's actions surrounding the Golden Apple lead to significant conflict among goddesses, showcasing her influence."</data>
+  <data key="d5">"cause of conflict, divine influence"</data>
+  <data key="d6">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</edge>
+<edge source="&quot;ERYSICHTHON'S ACTIONS&quot;" target="&quot;ERYSICHTHON&quot;">
+  <data key="d3">9.0</data>
+  <data key="d4">"Erysichthon's Actions lead to his punishment, highlighting a cause-and-effect relationship within the myth."</data>
+  <data key="d5">"cause and effect, consequence"</data>
+  <data key="d6">chunk-0f21f77044f0743885ff9662ab720148</data>
+</edge>
+<edge source="&quot;ARES&quot;" target="&quot;TROJAN WAR&quot;">
+  <data key="d3">7.0</data>
+  <data key="d4">"Ares participates in the Trojan War but is portrayed as disloyal, indicative of his complex character in mythology."</data>
+  <data key="d5">"loyalty conflict, divine participation"</data>
+  <data key="d6">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</edge>
+<edge source="&quot;THE CURSE&quot;" target="&quot;ERYSICHTHON&quot;">
+  <data key="d3">8.0</data>
+  <data key="d4">"Erysichthon embodies the results of the curse placed upon him by Demeter, signifying the consequences of his actions."</data>
+  <data key="d5">"consequence, suffering"</data>
+  <data key="d6">chunk-0f21f77044f0743885ff9662ab720148</data>
+</edge>
+<edge source="&quot;POSEIDON&quot;" target="&quot;TROJAN WAR&quot;">
+  <data key="d3">6.0</data>
+  <data key="d4">"Poseidon's involvement in the Trojan War highlights his conflict with other gods and his impact on events."</data>
+  <data key="d5">"conflict, divine intervention"</data>
+  <data key="d6">chunk-72100c22ea009ce52c5913e0dde029b4</data>
+</edge>
+<edge source="&quot;ERYSICHTHON&quot;" target="&quot;DEMETER&quot;">
+  <data key="d3">18.0</data>
+  <data key="d4">"Demeter directly punishes Erysichthon for his actions, showcasing her role as a divine authority."&lt;SEP&gt;"Demeter punished Erysichthon for disrespecting her by cutting down her sacred tree, illustrating divine retribution."</data>
+  <data key="d5">"divine punishment, agriculture"&lt;SEP&gt;"divine punishment, authority"</data>
+  <data key="d6">chunk-0f21f77044f0743885ff9662ab720148&lt;SEP&gt;chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;APHRODITE&quot;" target="&quot;ERIS&quot;">
+  <data key="d3">8.0</data>
+  <data key="d4">"Eris instigated the contest that put Aphrodite in competition with other goddesses, ultimately affecting her actions and the events that followed."</data>
+  <data key="d5">"instigation, rivalry"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+<edge source="&quot;APHRODITE&quot;" target="&quot;THE TROJAN WAR&quot;">
+  <data key="d3">9.0</data>
+  <data key="d4">"Aphrodite's role in influencing Paris's choice of Helen directly contributed to the onset of the Trojan War."</data>
+  <data key="d5">"war instigation, divinity"</data>
+  <data key="d6">chunk-c47105a85a51888bf9c5ba21170034a3</data>
+</edge>
+</graph></graphml>
